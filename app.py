@@ -21,16 +21,15 @@ app.secret_key = 'your-secret-key-change-this-in-production'
 CORS(app, 
      origins=['https://flyberry-po-front.pages.dev'], 
      methods=['GET', 'POST', 'OPTIONS'],
-     allow_headers=['Content-Type'],
-     supports_credentials=True,
-     expose_headers=['Access-Control-Allow-Origin'])
+     allow_headers=['Content-Type', 'Accept'],
+     supports_credentials=True)
 
-# Force HTTPS redirect
-@app.before_request
-def before_request():
-    if not request.is_secure:
-        url = request.url.replace('http://', 'https://', 1)
-        return redirect(url, code=301)
+# Remove the HTTPS redirect as it might interfere with CORS
+# @app.before_request
+# def before_request():
+#     if not request.is_secure:
+#         url = request.url.replace('http://', 'https://', 1)
+#         return redirect(url, code=301)
 
 # Configuration
 UPLOAD_FOLDER = 'uploads'
@@ -345,9 +344,17 @@ def home():
         ]
     })
 
-@app.route('/health', methods=['GET'])
+@app.route('/health', methods=['GET', 'OPTIONS'])
 def health_check():
     """Health check endpoint"""
+    if request.method == 'OPTIONS':
+        # Handle preflight request
+        response = jsonify({'status': 'preflight'})
+        response.headers.add('Access-Control-Allow-Origin', 'https://flyberry-po-front.pages.dev')
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type, Accept')
+        response.headers.add('Access-Control-Allow-Methods', 'GET, OPTIONS')
+        return response
+    
     return jsonify({'status': 'healthy', 'message': 'PO Processing API is running'})
 
 @app.route('/api/upload', methods=['POST'])
