@@ -17,19 +17,15 @@ import json
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this-in-production'
 
-# Enable CORS with additional security headers
-CORS(app, 
-     origins=['https://flyberry-po-front.pages.dev'], 
-     methods=['GET', 'POST', 'OPTIONS'],
-     allow_headers=['Content-Type', 'Accept'],
-     supports_credentials=True)
-
-# Remove the HTTPS redirect as it might interfere with CORS
-# @app.before_request
-# def before_request():
-#     if not request.is_secure:
-#         url = request.url.replace('http://', 'https://', 1)
-#         return redirect(url, code=301)
+# Enable CORS for all origins temporarily to debug
+CORS(app, resources={
+    r"/*": {
+        "origins": ["*"],
+        "methods": ["GET", "POST", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Accept"],
+        "supports_credentials": False
+    }
+})
 
 # Configuration
 UPLOAD_FOLDER = 'uploads'
@@ -344,18 +340,17 @@ def home():
         ]
     })
 
-@app.route('/health', methods=['GET', 'OPTIONS'])
+@app.route('/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
-    if request.method == 'OPTIONS':
-        # Handle preflight request
-        response = jsonify({'status': 'preflight'})
-        response.headers.add('Access-Control-Allow-Origin', 'https://flyberry-po-front.pages.dev')
-        response.headers.add('Access-Control-Allow-Headers', 'Content-Type, Accept')
-        response.headers.add('Access-Control-Allow-Methods', 'GET, OPTIONS')
-        return response
-    
-    return jsonify({'status': 'healthy', 'message': 'PO Processing API is running'})
+    response = jsonify({'status': 'healthy', 'message': 'PO Processing API is running'})
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    return response
+
+@app.route('/test', methods=['GET'])
+def test_endpoint():
+    """Simple test endpoint"""
+    return "OK", 200
 
 @app.route('/api/upload', methods=['POST'])
 def upload_files():
@@ -615,4 +610,5 @@ def query_database():
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
-    app.run(debug=False, host='0.0.0.0', port=port)
+    debug_mode = os.environ.get('FLASK_ENV') != 'production'
+    app.run(debug=debug_mode, host='0.0.0.0', port=port)
