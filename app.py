@@ -1,4 +1,4 @@
-from flask import Flask, request, send_file, jsonify
+from flask import Flask, request, send_file, jsonify, redirect
 from flask_cors import CORS
 import os
 import zipfile
@@ -17,8 +17,20 @@ import json
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this-in-production'
 
-# Enable CORS for all routes
-CORS(app, origins=['https://flyberry-po-front.pages.dev'], methods=['GET', 'POST'], allow_headers=['Content-Type'])
+# Enable CORS with additional security headers
+CORS(app, 
+     origins=['https://flyberry-po-front.pages.dev'], 
+     methods=['GET', 'POST', 'OPTIONS'],
+     allow_headers=['Content-Type'],
+     supports_credentials=True,
+     expose_headers=['Access-Control-Allow-Origin'])
+
+# Force HTTPS redirect
+@app.before_request
+def before_request():
+    if not request.is_secure:
+        url = request.url.replace('http://', 'https://', 1)
+        return redirect(url, code=301)
 
 # Configuration
 UPLOAD_FOLDER = 'uploads'
