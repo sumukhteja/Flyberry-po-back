@@ -18,7 +18,7 @@ app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this-in-production'
 
 # Enable CORS for all routes
-CORS(app, origins=['*'])
+CORS(app, origins=['https://flyberry-po-front.pages.dev'], methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
 # Configuration
 UPLOAD_FOLDER = 'uploads'
