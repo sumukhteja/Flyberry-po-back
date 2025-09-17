@@ -1,0 +1,4 @@
+﻿PO_Number,Deliver_To,Line_No,Item_Code,Description,HSN_Code,UoM,Quantity,Delivery_Date,Unit_Price,Tax_Percent,Total_Amount
+PO_No._4501863059,CPU CHENNAI,1,101980002,"Cashewnut, UB, 4 Pieces, 1X1Kg",08013210,KG,50,17-Sep-25,809.52,5.00,"40,476.00"
+PO_No._4501863059,CPU CHENNAI,2,101980003,"Cashewnut, UB, 8 Pieces, 1X1Kg",08013210,KG,30,17-Sep-25,695.24,5.00,"20,857.20"
+PO_No._4501863059,CPU CHENNAI,3,102007001,"Raisins, UB, Green, 1X1Kg",08062010,KG,20,17-Sep-25,357.14,5.00,"7,142.80"

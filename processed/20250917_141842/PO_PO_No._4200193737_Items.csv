@@ -1,0 +1,4 @@
+﻿PO_Number,Deliver_To,Line_No,Item_Code,Description,HSN_Code,UoM,Quantity,Delivery_Date,Unit_Price,Tax_Percent,Total_Amount
+PO_No._4200193737,SAP LABS,1,102372,Kismiss UB 1X1Kg,08062010,KG,3,12-Sep-25,333.33,5.00,999.99
+PO_No._4200193737,SAP LABS,2,100063001,"Almond, UB, Giri, 1X1Kg",08021200,KG,1,12-Sep-25,821.42,12.00,821.42
+PO_No._4200193737,SAP LABS,3,101980003,"Cashewnut, UB, 8 Pieces, 1X1Kg",08013210,KG,3,12-Sep-25,695.24,5.00,"2,085.72"

@@ -1,0 +1,4 @@
+﻿PO_Number,Deliver_To,Line_No,Item_Code,Description,HSN_Code,UoM,Quantity,Delivery_Date,Unit_Price,Tax_Percent,Total_Amount
+PO_No._4501867609,TCS DECCAN PARK,1,101980001,"Cashewnut, UB, 2 Pieces, 1X1Kg",08013210,KG,2,22-Sep-25,857.14,5.00,"1,714.28"
+PO_No._4501867609,TCS DECCAN PARK,2,101980002,"Cashewnut, UB, 4 Pieces, 1X1Kg",08013210,KG,5,22-Sep-25,809.52,5.00,"4,047.60"
+PO_No._4501867609,TCS DECCAN PARK,3,101980003,"Cashewnut, UB, 8 Pieces, 1X1Kg",08013210,KG,10,22-Sep-25,695.24,5.00,"6,952.40"

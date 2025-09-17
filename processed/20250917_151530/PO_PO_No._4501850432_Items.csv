@@ -1,0 +1,4 @@
+﻿PO_Number,Deliver_To,Line_No,Item_Code,Description,HSN_Code,UoM,Quantity,Delivery_Date,Unit_Price,Tax_Percent,Total_Amount
+PO_No._4501850432,CPU HYDERABAD - 2,1,102372,Kismiss UB 1X1Kg,08062010,KG,100,11-Sep-25,333.33,5.00,"33,333.00"
+PO_No._4501850432,CPU HYDERABAD - 2,2,101980001,"Cashewnut, UB, 2 Pieces, 1X1Kg",08013210,KG,100,11-Sep-25,857.14,5.00,"85,714.00"
+PO_No._4501850432,CPU HYDERABAD - 2,3,101980002,"Cashewnut, UB, 4 Pieces, 1X1Kg",08013210,KG,150,11-Sep-25,809.52,5.00,"1,21,428.00"
