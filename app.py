@@ -17,10 +17,10 @@ import json
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this-in-production'
 
-# Enable CORS for all origins temporarily to debug
+# Enable CORS for your frontend domain
 CORS(app, resources={
     r"/*": {
-        "origins": ["*"],
+        "origins": ["https://flyberry-po-front.pages.dev"],
         "methods": ["GET", "POST", "OPTIONS"],
         "allow_headers": ["Content-Type", "Accept"],
         "supports_credentials": False
